@@ -1,0 +1,2413 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEAN · 肖恩 — 高端男士发型设计</title>
+  <meta name="description" content="SEAN 肖恩 — 高端男士发型设计，真实作品集与造型灵感。" />
+  <link rel="icon" type="image/png" href="assets/logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0b0a;
+      --bg-panel: #121210;
+      --ivory: #f2eee6;
+      --warmgray: #a9a296;
+      --gold: #c9ad81;
+      --gold-line: rgba(201, 173, 129, 0.24);
+      --gold-line-strong: rgba(201, 173, 129, 0.56);
+      --subtle-line: rgba(242, 238, 230, 0.1);
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Inter", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      --header-h: 72px;
+      --footer-h: 64px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background-color: var(--gold);
+      color: var(--bg);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* 极轻微胶片噪点质感 */
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.028;
+      background-image: radial-gradient(rgba(242, 238, 230, 0.9) 0.5px, transparent 0.5px);
+      background-size: 3px 3px;
+    }
+
+    /* 顶部固定极简导航栏 */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      padding: 0 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: rgba(11, 11, 10, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gold-line);
+      z-index: 100;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: 0.34em;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--ivory);
+      cursor: pointer;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: 0.34em;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--ivory);
+    }
+
+    .brand-logo-svg {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      mix-blend-mode: lighten;
+      flex-shrink: 0;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .brand-link:hover .brand-logo-svg {
+      transform: scale(1.06);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-text strong {
+      font-weight: 400;
+      font-size: 17px;
+      letter-spacing: 0.36em;
+    }
+
+    .brand-text span {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 0.32em;
+      color: var(--warmgray);
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-item {
+      position: relative;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      color: var(--warmgray);
+      padding: 8px 0;
+      transition: color 0.3s ease;
+    }
+
+    .nav-item:hover {
+      color: var(--ivory);
+    }
+
+    .nav-item.active {
+      color: var(--gold);
+    }
+
+    .nav-item::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background-color: var(--gold);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-item.active::after,
+    .nav-item:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* 主视图容器：严格限制在顶栏与底栏之间，呈现独立整页感 */
+    .viewport {
+      padding-top: var(--header-h);
+      padding-bottom: var(--footer-h);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg);
+    }
+
+    .page-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      animation: viewEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes viewEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 电影感全屏前导页 (Intro / Splash Page) */
+    .intro-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+    }
+
+    .intro-splash.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-emblem {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      animation: introFadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .intro-enter-cue {
+      margin-top: 4px;
+      font-size: 11px;
+      letter-spacing: 0.34em;
+      color: var(--warmgray);
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+
+    .intro-splash:hover .intro-enter-cue {
+      color: var(--gold);
+    }
+
+    @keyframes introFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* 前导页：极简香槟金剪刀“由慢到快”剪下一道，随后揭示 SEAN Logo */
+    .intro-stage {
+      position: relative;
+      width: clamp(220px, 34vw, 320px);
+      height: clamp(240px, 36vw, 340px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .intro-scissors {
+      position: absolute;
+      width: clamp(130px, 20vw, 190px);
+      height: auto;
+      color: var(--gold);
+      filter: drop-shadow(0 0 24px rgba(201, 173, 129, 0.25));
+      animation: scissorsFadeOut 0.45s ease 1.45s forwards;
+      pointer-events: none;
+    }
+
+    .scissor-blade-top {
+      transform-origin: 60px 60px;
+      animation: bladeTopCut 1.35s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+    }
+
+    .scissor-blade-bottom {
+      transform-origin: 60px 60px;
+      animation: bladeBottomCut 1.35s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+    }
+
+    @keyframes bladeTopCut {
+      0% { transform: rotate(-32deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes bladeBottomCut {
+      0% { transform: rotate(32deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes scissorsFadeOut {
+      to {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+    }
+
+    /* 剪落瞬间的金色光刃 */
+    .intro-cut-flash {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 2px;
+      height: clamp(210px, 32vw, 300px);
+      background: linear-gradient(to bottom, transparent, var(--gold), #fff8e7, var(--gold), transparent);
+      transform: translate(-50%, -50%) rotate(0deg) scaleY(0);
+      opacity: 0;
+      box-shadow: 0 0 18px rgba(201, 173, 129, 0.8);
+      animation: cutFlash 0.55s ease-out 1.28s forwards;
+      pointer-events: none;
+    }
+
+    @keyframes cutFlash {
+      0% {
+        transform: translate(-50%, -50%) scaleY(0);
+        opacity: 0.95;
+      }
+      45% {
+        transform: translate(-50%, -50%) scaleY(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -50%) scaleY(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* 剪刀剪下后，直接呈现与网站一致的静态品牌 Logo */
+    .intro-logo-reveal {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.94);
+      animation: logoReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.42s forwards;
+    }
+
+    .intro-brand-logo {
+      display: block;
+      width: clamp(192px, 24vw, 268px);
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 34px rgba(201, 173, 129, 0.17));
+    }
+
+    .intro-after-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      opacity: 0;
+      animation: logoReveal 0.8s ease 1.95s forwards;
+    }
+
+    .about-logo-lockup img {
+      width: 56px;
+      height: 72px;
+      object-fit: contain;
+      mix-blend-mode: lighten;
+    }
+
+    @keyframes logoReveal {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* 封面页视觉爆发点：超大水印字标与金色氛围光 */
+    .hero-spread {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-spread::before {
+      content: "SEAN";
+      position: absolute;
+      left: -2vw;
+      bottom: -4vh;
+      font-family: var(--font-serif);
+      font-size: clamp(140px, 24vw, 340px);
+      font-weight: 500;
+      line-height: 0.8;
+      letter-spacing: 0.08em;
+      color: rgba(201, 173, 129, 0.035);
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+    }
+
+    .hero-spread .spread-copy {
+      z-index: 2;
+      background: radial-gradient(circle at 18% 42%, rgba(201, 173, 129, 0.08) 0%, transparent 58%);
+    }
+
+    .hero-title {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-title .dot {
+      display: inline-block;
+      animation: goldPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes goldPulse {
+      0%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 0 rgba(201, 173, 129, 0);
+      }
+      50% {
+        opacity: 0.72;
+        text-shadow: 0 0 28px rgba(201, 173, 129, 0.48);
+      }
+    }
+
+    .hero-float-badge {
+      position: absolute;
+      top: 28px;
+      right: 28px;
+      z-index: 3;
+      padding: 10px 16px;
+      background: rgba(11, 11, 10, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--gold-line-strong);
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* 视觉图精致金色画框角标 (Corner Ticks) + 呼吸缩放 */
+    .spread-visual img {
+      animation: kenBurns 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes kenBurns {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    .frame-tick {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      z-index: 3;
+      border-color: var(--gold);
+      opacity: 0.75;
+    }
+
+    .frame-tick.tl { top: 20px; left: 20px; border-top: 1px solid; border-left: 1px solid; }
+    .frame-tick.tr { top: 20px; right: 20px; border-top: 1px solid; border-right: 1px solid; }
+    .frame-tick.bl { bottom: 54px; left: 20px; border-bottom: 1px solid; border-left: 1px solid; }
+    .frame-tick.br { bottom: 54px; right: 20px; border-bottom: 1px solid; border-right: 1px solid; }
+
+    /* 作品灵感目录：悬停聚光 + 错落节奏 */
+    .lookbook-grid:hover .look-tile:not(:hover) {
+      opacity: 0.52;
+      filter: grayscale(35%);
+    }
+
+    .look-tile {
+      position: relative;
+      transition: border-color 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, filter 0.35s ease;
+    }
+
+    .tile-cta {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      padding: 6px 12px;
+      background: rgba(11, 11, 10, 0.85);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.32s ease, transform 0.32s ease;
+      z-index: 2;
+    }
+
+    .look-tile:hover .tile-cta {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 详情页超大背景序号水印 */
+    .detail-watermark {
+      position: absolute;
+      top: 18px;
+      right: 4vw;
+      font-family: var(--font-serif);
+      font-size: clamp(110px, 16vw, 220px);
+      font-weight: 400;
+      line-height: 1;
+      color: rgba(201, 173, 129, 0.06);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* 杂志双栏开页布局 */
+    .spread {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - var(--header-h) - var(--footer-h));
+    }
+
+    .spread-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6vw 6vw 6vw 7vw;
+      background-color: var(--bg);
+      position: relative;
+    }
+
+    .spread-visual {
+      position: relative;
+      background-color: var(--bg-panel);
+      border-left: 1px solid var(--gold-line);
+      overflow: hidden;
+      min-height: 460px;
+    }
+
+    .spread-visual.left-border-none {
+      border-left: none;
+      border-right: 1px solid var(--gold-line);
+    }
+
+    .spread-visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .spread-visual:hover img {
+      transform: scale(1.035);
+    }
+
+    .visual-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 11, 10, 0.65) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    .credit-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      background: linear-gradient(to top, rgba(11, 11, 10, 0.88), rgba(11, 11, 10, 0));
+      z-index: 2;
+    }
+
+    .credit-bar a {
+      color: var(--gold);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.25s;
+    }
+
+    .credit-bar a:hover {
+      border-color: var(--gold);
+    }
+
+    .img-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px;
+      background-color: var(--bg-panel);
+      color: var(--warmgray);
+    }
+
+    .img-fallback.show {
+      display: flex;
+    }
+
+    .img-fallback .fb-tag {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .img-fallback a {
+      margin-top: 14px;
+      color: var(--ivory);
+      border-bottom: 1px solid var(--gold-line-strong);
+      padding-bottom: 3px;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+    }
+
+    /* 排版系统 */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background-color: var(--gold);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(56px, 9vw, 132px);
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ivory);
+    }
+
+    .hero-title .dot {
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      margin-top: 22px;
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      color: var(--ivory);
+      font-weight: 400;
+    }
+
+    .page-title {
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 4.6vw, 66px);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: 0.02em;
+      margin: 0;
+      color: var(--ivory);
+    }
+
+    .page-zh-title {
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      margin: 14px 0 0;
+    }
+
+    .lead-text {
+      margin-top: 24px;
+      max-width: 440px;
+      font-size: 14px;
+      line-height: 2;
+      letter-spacing: 0.03em;
+      color: var(--warmgray);
+      font-weight: 300;
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background-color: var(--gold-line-strong);
+      margin: 28px 0;
+    }
+
+    /* 零圆角高级按钮 */
+    .btn-row {
+      margin-top: 38px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 30px;
+      background-color: var(--gold);
+      color: var(--bg);
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      border: 1px solid var(--gold);
+      transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    }
+
+    .btn-gold:hover {
+      background-color: var(--ivory);
+      border-color: var(--ivory);
+    }
+
+    /* 封面页“探索作品灵感”按钮的引导呼吸边框效果 */
+    .btn-guide {
+      position: relative;
+      animation: guideBorderPulse 2.4s ease-in-out infinite;
+    }
+
+    .btn-guide::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border: 1px solid var(--gold);
+      opacity: 0;
+      pointer-events: none;
+      animation: guideRingExpand 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes guideBorderPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(201, 173, 129, 0.2);
+      }
+      50% {
+        box-shadow: 0 0 18px 2px rgba(201, 173, 129, 0.42);
+      }
+    }
+
+    @keyframes guideRingExpand {
+      0% {
+        inset: -2px;
+        opacity: 0.72;
+      }
+      70%, 100% {
+        inset: -11px;
+        opacity: 0;
+      }
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      background-color: transparent;
+      color: var(--ivory);
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      border: 1px solid var(--gold-line);
+      transition: border-color 0.3s, color 0.3s, background-color 0.3s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* 作品灵感目录页 */
+    .lookbook-page {
+      padding: 52px 5vw 64px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .lookbook-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--gold-line);
+      margin-bottom: 42px;
+    }
+
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+
+    .look-tile {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      border: 1px solid var(--subtle-line);
+      background-color: var(--bg-panel);
+      transition: border-color 0.35s ease, transform 0.35s ease;
+    }
+
+    .look-tile:hover {
+      border-color: var(--gold-line-strong);
+      transform: translateY(-4px);
+    }
+
+    .tile-img-wrap {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background-color: #161614;
+    }
+
+    .tile-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .look-tile:hover .tile-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .tile-num {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 8px;
+      font-family: var(--font-serif);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      background-color: rgba(11, 11, 10, 0.78);
+      border: 1px solid var(--gold-line);
+    }
+
+    .tile-meta {
+      padding: 16px 18px 18px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid var(--subtle-line);
+    }
+
+    .tile-meta h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: var(--ivory);
+    }
+
+    .tile-meta span {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--warmgray);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* 详情页底部上一组/下一组引导 */
+    .detail-meta-list {
+      margin-top: 28px;
+      border-top: 1px solid var(--subtle-line);
+      border-bottom: 1px solid var(--subtle-line);
+    }
+
+    .detail-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+    }
+
+    .detail-meta-row + .detail-meta-row {
+      border-top: 1px solid var(--subtle-line);
+    }
+
+    .detail-meta-row span:first-child {
+      color: var(--warmgray);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+    }
+
+    .detail-meta-row a {
+      color: var(--gold);
+      border-bottom: 1px solid var(--gold-line);
+    }
+
+    .detail-nav-inline {
+      margin-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      color: var(--warmgray);
+    }
+
+    .detail-nav-inline button:hover {
+      color: var(--gold);
+    }
+
+    /* 关于页 Logo 与理念卡片 */
+    .about-logo-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--gold-line);
+    }
+
+    .about-logo-lockup svg {
+      width: 48px;
+      height: 60px;
+      color: var(--gold);
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--subtle-line);
+    }
+
+    .pillar h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+    }
+
+    .pillar p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.75;
+      color: var(--warmgray);
+    }
+
+    /* 独立预约页 */
+    .booking-wechat-block {
+      margin-top: 32px;
+      padding: 28px 0 32px;
+      border-top: 1px solid var(--gold-line);
+      border-bottom: 1px solid var(--gold-line);
+      max-width: 460px;
+    }
+
+    .booking-wechat-label {
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--warmgray);
+      margin-bottom: 14px;
+    }
+
+    .booking-wechat-id {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3vw, 36px);
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin: 0;
+      user-select: all;
+    }
+
+    .booking-wechat-note {
+      margin-top: 12px;
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--ivory);
+      letter-spacing: 0.06em;
+    }
+
+    .copy-feedback {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .copy-feedback.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 底部固定极简翻页栏 */
+    .site-footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--footer-h);
+      padding: 0 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: rgba(11, 11, 10, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--gold-line);
+      z-index: 40;
+    }
+
+    .pager-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      color: var(--ivory);
+      padding: 10px 18px;
+      border: 1px solid transparent;
+      transition: color 0.25s, border-color 0.25s;
+    }
+
+    .pager-btn:hover:not(:disabled) {
+      color: var(--gold);
+      border-color: var(--gold-line);
+    }
+
+    .pager-btn:disabled {
+      opacity: 0.28;
+      cursor: not-allowed;
+    }
+
+    .page-indicator {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      letter-spacing: 0.28em;
+      color: var(--gold);
+    }
+
+    /* 首页真实作品数据提示 */
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 28px;
+      margin-top: 26px;
+      color: var(--warmgray);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+    }
+
+    .hero-proof span {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .hero-proof strong {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0;
+      color: var(--gold);
+    }
+
+    /* 真实作品集目录页 */
+    .real-page {
+      padding: 52px 5vw 64px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .real-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px;
+    }
+
+    .real-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      min-height: 410px;
+      overflow: hidden;
+      border: 1px solid var(--subtle-line);
+      background-color: var(--bg-panel);
+      cursor: pointer;
+      transition: border-color 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
+    }
+
+    .real-card:hover {
+      border-color: var(--gold-line-strong);
+      transform: translateY(-4px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+
+    .real-card:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .real-card-media {
+      position: relative;
+      min-height: 100%;
+      overflow: hidden;
+      background-color: #161614;
+    }
+
+    .real-card-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .real-card:hover .real-card-media img {
+      transform: scale(1.045);
+    }
+
+    .real-card-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 11, 10, 0.82), transparent 42%);
+      pointer-events: none;
+    }
+
+    .real-card-num {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 2;
+      padding: 5px 9px;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      background-color: rgba(11, 11, 10, 0.78);
+      border: 1px solid var(--gold-line);
+    }
+
+    .real-photo-count {
+      position: absolute;
+      left: 18px;
+      bottom: 16px;
+      z-index: 2;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: var(--ivory);
+      text-transform: uppercase;
+    }
+
+    .real-card-copy {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 34px 32px;
+      border-left: 1px solid var(--subtle-line);
+      background: radial-gradient(circle at 85% 8%, rgba(201, 173, 129, 0.08), transparent 62%);
+    }
+
+    .real-card:nth-child(even) .real-card-media {
+      order: 2;
+    }
+
+    .real-card:nth-child(even) .real-card-copy {
+      order: 1;
+      border-left: none;
+      border-right: 1px solid var(--subtle-line);
+      background: radial-gradient(circle at 15% 8%, rgba(201, 173, 129, 0.08), transparent 62%);
+    }
+
+    .real-card-eyebrow {
+      margin-bottom: 16px;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+    }
+
+    .real-card-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 2.5vw, 40px);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: 0.08em;
+      color: var(--ivory);
+    }
+
+    .real-card-en {
+      margin: 10px 0 0;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .real-card-desc {
+      margin: 18px 0 0;
+      font-size: 13px;
+      line-height: 1.9;
+      font-weight: 300;
+      color: var(--warmgray);
+    }
+
+    .real-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--ivory);
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+
+    .real-card:hover .real-card-link {
+      color: var(--gold);
+    }
+
+    .real-card-link .arrow {
+      font-size: 15px;
+      line-height: 1;
+      color: var(--gold);
+    }
+
+    /* 真实作品详情：大图 + 缩略图带 */
+    .spread-visual.real-gallery {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .real-gallery .gallery-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 440px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #191815 0%, #0c0c0b 72%);
+    }
+
+    .spread-visual.real-gallery .gallery-main {
+      object-fit: contain;
+      object-position: center;
+      background-color: transparent;
+      animation: none;
+    }
+
+    .spread-visual.real-gallery:hover .gallery-main {
+      transform: none;
+    }
+
+    .real-gallery .gallery-count {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      z-index: 3;
+      padding: 8px 12px;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      background-color: rgba(11, 11, 10, 0.72);
+      border: 1px solid var(--gold-line-strong);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .real-gallery .gallery-thumbs {
+      position: relative;
+      z-index: 4;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 2px;
+      height: 88px;
+      padding: 2px;
+      flex: 0 0 auto;
+      background-color: #0b0b0a;
+      border-top: 1px solid var(--gold-line);
+    }
+
+    .real-gallery .gallery-thumb {
+      position: relative;
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+      border: 1px solid transparent;
+      background-color: #161614;
+      opacity: 0.55;
+      transition: opacity 0.3s ease, border-color 0.3s ease;
+    }
+
+    .real-gallery .gallery-thumb:hover,
+    .real-gallery .gallery-thumb:focus-visible {
+      opacity: 0.9;
+      border-color: var(--gold-line-strong);
+      outline: none;
+    }
+
+    .real-gallery .gallery-thumb.is-active {
+      border-color: var(--gold);
+      opacity: 1;
+      box-shadow: 0 0 0 1px rgba(201, 173, 129, 0.35) inset;
+    }
+
+    .spread-visual.real-gallery .gallery-thumb img {
+      position: static;
+      inset: auto;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      animation: none;
+      transform: none;
+      transition: none;
+      opacity: 0.92;
+    }
+
+    .real-gallery .gallery-credit {
+      color: var(--gold);
+    }
+
+    @media (min-width: 861px) {
+      .real-detail .spread-copy {
+        padding-top: 4.2vw;
+        padding-bottom: 4.2vw;
+      }
+    }
+
+    .gallery-note {
+      margin-top: 16px;
+      font-size: 11px;
+      line-height: 1.8;
+      letter-spacing: 0.12em;
+      color: var(--warmgray);
+    }
+
+    /* 响应式适配 */
+    @media (max-width: 1100px) {
+      .lookbook-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .real-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .spread {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .spread-visual {
+        order: -1;
+        min-height: 52vh;
+        border-left: none;
+        border-right: none;
+        border-bottom: 1px solid var(--gold-line);
+      }
+
+      .spread-visual.left-border-none {
+        border-right: none;
+      }
+
+      .spread-copy {
+        padding: 40px 6vw 52px;
+      }
+
+      .lookbook-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .pillars {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .real-gallery .gallery-stage {
+        min-height: 420px;
+      }
+
+      .real-gallery .gallery-thumbs {
+        height: 74px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .real-card {
+        grid-template-columns: 1fr;
+        min-height: 0;
+      }
+
+      .real-card-media {
+        min-height: 0;
+        aspect-ratio: 4 / 5;
+      }
+
+      .real-card:nth-child(even) .real-card-media {
+        order: 1;
+      }
+
+      .real-card:nth-child(even) .real-card-copy,
+      .real-card-copy {
+        order: 2;
+        padding: 28px 24px 30px;
+        border-top: 1px solid var(--subtle-line);
+        border-right: none;
+        border-left: none;
+        background: radial-gradient(circle at 85% 8%, rgba(201, 173, 129, 0.07), transparent 62%);
+      }
+
+      .real-card-link {
+        margin-top: 20px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      :root {
+        --header-h: 64px;
+        --footer-h: 58px;
+      }
+
+      .site-header {
+        padding: 0 16px;
+      }
+
+      .brand-text {
+        display: none;
+      }
+
+      .brand-logo-svg {
+        width: 32px;
+        height: 32px;
+      }
+
+      .nav-list {
+        gap: 10px;
+      }
+
+      .nav-item {
+        font-size: 10px;
+        letter-spacing: 0.06em;
+      }
+
+      .real-gallery .gallery-thumbs {
+        height: 64px;
+      }
+
+      .real-page,
+      .lookbook-page {
+        padding-top: 38px;
+        padding-bottom: 48px;
+      }
+
+      .real-grid {
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 电影感全屏前导页：剪刀由慢到快剪下一道 → 呈现与网站一致的静态品牌 Logo -->
+  <div id="introSplash" class="intro-splash" role="button" tabindex="0" aria-label="点击进入 SEAN 肖恩官网">
+    <div class="intro-emblem">
+      <div class="intro-stage">
+        <!-- 1. 蓄势开合剪下的极简剪刀 -->
+        <svg class="intro-scissors" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- 上刀刃与指环 -->
+          <g class="scissor-blade-top">
+            <path d="M60 60 L108 18 L98 22 L54 56 Z" fill="currentColor" opacity="0.92"/>
+            <path d="M56 58 L30 38" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="22" cy="32" r="9" stroke="currentColor" stroke-width="2.6"/>
+          </g>
+          <!-- 下刀刃与指环 -->
+          <g class="scissor-blade-bottom">
+            <path d="M60 60 L108 102 L98 98 L54 64 Z" fill="currentColor" opacity="0.92"/>
+            <path d="M56 62 L30 82" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="22" cy="88" r="9" stroke="currentColor" stroke-width="2.6"/>
+          </g>
+          <circle cx="60" cy="60" r="3" fill="#0b0b0a" stroke="currentColor" stroke-width="2"/>
+        </svg>
+
+        <!-- 2. 剪落瞬间的金色光刃 -->
+        <div class="intro-cut-flash" aria-hidden="true"></div>
+
+        <!-- 3. 剪下后直接呈现静态品牌 Logo，保持与网站 Logo 完全一致 -->
+        <div class="intro-logo-reveal">
+          <img
+            class="intro-brand-logo"
+            src="assets/logo-lockup.png"
+            width="506"
+            height="521"
+            alt="SEAN 品牌 Logo"
+            draggable="false"
+          />
+        </div>
+      </div>
+
+      <div class="intro-after-meta">
+        <div class="intro-enter-cue">点击进入 · ENTER</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 顶部固定极简导航栏 -->
+  <header class="site-header">
+    <button type="button" class="brand-link" data-route="#/home" aria-label="返回 SEAN 封面">
+      <img
+        class="brand-logo-svg"
+        src="assets/logo-mark.png"
+        alt="SEAN 标志"
+      />
+      <span class="brand-text">
+        <strong>SEAN</strong>
+        <span>Xiao En</span>
+      </span>
+    </button>
+
+    <nav class="nav-list" aria-label="主导航">
+      <button type="button" class="nav-item" data-nav="home" data-route="#/home">封面</button>
+      <button type="button" class="nav-item" data-nav="portfolio" data-route="#/portfolio">真实作品</button>
+      <button type="button" class="nav-item" data-nav="lookbook" data-route="#/lookbook">作品灵感</button>
+      <button type="button" class="nav-item" data-nav="about" data-route="#/about">关于</button>
+      <button type="button" class="nav-item" data-nav="booking" data-route="#/booking">预约</button>
+    </nav>
+  </header>
+
+  <!-- 独立整页视图渲染容器 -->
+  <main id="app" class="viewport" aria-live="polite"></main>
+
+  <!-- 底部极简翻页栏 -->
+  <footer class="site-footer">
+    <button type="button" id="prevBtn" class="pager-btn">← 上一页</button>
+    <div id="pageIndicator" class="page-indicator">01 / 17</div>
+    <button type="button" id="nextBtn" class="pager-btn">下一页 →</button>
+  </footer>
+
+  <script>
+    // ChatGPT 品牌 Logo 徽标（已裁切为紧凑构图，用于品牌展示位）
+    const LOGO_SVG = `
+      <img src="assets/logo-mark.png" alt="SEAN 品牌 Logo" />
+    `;
+
+    // 7 组造型数据（完整保留相对路径图片与原始出处链接）
+    const LOOKS = [
+      {
+        id: "01",
+        zh: "湿感卷发",
+        en: "WET TEXTURE",
+        desc: "湿润的卷曲纹理与干净的侧区形成对比。",
+        img: "photos/01_湿感卷发.jpg",
+        url: "https://ca.tommyguns.com/products/stmnt-nomad-barber-collection-gel-canada",
+        credit: "Nomad Barber"
+      },
+      {
+        id: "02",
+        zh: "立体卷发",
+        en: "SCULPTED CURLS",
+        desc: "顶部保留体积，侧区渐变突出轮廓。",
+        img: "photos/02_立体卷发.jpg",
+        url: "https://www.haircolourstudio.co.uk/men",
+        credit: "Hair Colour Studio"
+      },
+      {
+        id: "03",
+        zh: "纹理背头",
+        en: "SLICK BACK",
+        desc: "向后梳理的层次与短侧区构成鲜明结构。",
+        img: "photos/03_纹理背头.jpg",
+        url: "https://www.beardbeasts.com/blogs/news/textured-slick-back-hairstyles-for-men-2025",
+        credit: "Beard Beasts"
+      },
+      {
+        id: "04",
+        zh: "几何短发",
+        en: "PRECISION CROP",
+        desc: "从多个角度观察刘海、后颈与重量线。",
+        img: "photos/04_几何短发.jpg",
+        url: "https://global.mizutani-scissors.com/cn/pam/josh_lamonaca/",
+        credit: "Josh Lamonaca / Mizutani"
+      },
+      {
+        id: "05",
+        zh: "自然后梳",
+        en: "SOFT FLOW",
+        desc: "柔和波纹保留自然动势。",
+        img: "photos/05_自然后梳.jpeg",
+        url: "https://bybenjamintuita.com/",
+        credit: "Benjamin Tuita"
+      },
+      {
+        id: "06",
+        zh: "雕塑卷发",
+        en: "CURL ARCHITECTURE",
+        desc: "卷发体积与鬓角指波纹形成雕塑感。",
+        img: "photos/06_雕塑卷发.jpg",
+        url: "https://hji.co.uk/george-smith-bha-mens-hairdresser-of-the-year-2024-curly-cut",
+        credit: "George Smith / HJ"
+      },
+      {
+        id: "07",
+        zh: "经典渐变",
+        en: "MODERN FADE",
+        desc: "顶部蓬松纹理与精细渐变衔接。",
+        img: "photos/07_经典渐变.jpeg",
+        url: "https://www.outlawbarbers.com/why-every-man-deserves-a-classic-haircut",
+        credit: "Outlaw Barbers"
+      }
+    ];
+
+    // 真实作品集：6 组、16 张肖恩现场实拍，按作品序号成组展示
+    const REAL_WORKS = [
+      {
+        id: "01",
+        zh: "层次碎盖",
+        en: "LAYERED CROP",
+        desc: "以碎盖轮廓为基础，顶部保留自然层次与支撑，刘海顺着眉线落下；两侧与后区收紧，清爽而不呆板。",
+        photos: [
+          "photos/real/1/06594f1e4ebb8a1d3dec41a86667a41a.jpg",
+          "photos/real/1/353734b6b1921af874fbb6180cec1f68.jpg",
+          "photos/real/1/7ab44f6e540fbb5de0a9c2bb0d3f034b.jpg",
+          "photos/real/1/7f56753094e57cc707c458b916bf4efc.jpg",
+          "photos/real/1/900d0dca85cc79287d560d9e31194082.jpg"
+        ]
+      },
+      {
+        id: "02",
+        zh: "蓬松纹理",
+        en: "VOLUMETRIC TEXTURE",
+        desc: "发根向上撑起体积，顶部以不规则纹理交错；侧分走向明确，两侧细收，让整体轮廓更立体、更成熟。",
+        photos: [
+          "photos/real/2/ff948d7cfc6e199eb767376f3cc61548.jpg",
+          "photos/real/2/30753b83daabc42df4ab058f0605b17f.jpg"
+        ]
+      },
+      {
+        id: "03",
+        zh: "空气感碎发",
+        en: "AIRY FRINGE",
+        desc: "通过多层次点剪增加发丝之间的空气感，顶部呈现自然蓬松的纹理，搭配短刘海，年轻而有个性。",
+        photos: [
+          "photos/real/3/eff5b12b764ee939ca84749e023bd5cb.jpg",
+          "photos/real/3/203696263f4aa18b9fd0d7a94679e108.jpg",
+          "photos/real/3/d12d31f36d0c6dc4c805030a5e583ec4.jpg"
+        ]
+      },
+      {
+        id: "04",
+        zh: "自然卷度",
+        en: "NATURAL CURL",
+        desc: "顺应原生卷度进行层次修整，保留顶部饱满的卷度，两侧以渐变收束，让整体线条干净、松弛有度。",
+        photos: [
+          "photos/real/4/c8ba0775023dc5d09367a2c149f79cbd.jpg",
+          "photos/real/4/0c55a4971e33cc6d4e86eb4724be82df.jpg",
+          "photos/real/4/b23b0593dd32ffe1d0f81a63184e0695.jpg"
+        ]
+      },
+      {
+        id: "05",
+        zh: "质感染色",
+        en: "TONAL TEXTURE",
+        desc: "两种不同明度的棕灰色调与纹理处理，让发色在自然光下呈现细腻的层次变化，低调而富有质感。",
+        photos: [
+          "photos/real/5/03a599896bbc9994ecaf2a76afdb3827.jpg",
+          "photos/real/5/3a5d5669b9cdcb595fdfd9ec2c75c8db.jpg"
+        ]
+      },
+      {
+        id: "06",
+        zh: "暖棕微卷",
+        en: "WARM BROWN CURL",
+        desc: "偏暖的红棕调与轻盈微卷相叠，顶部保留弧度与动感，整体轮廓在低调中带有鲜明的个人色彩。",
+        photos: [
+          "photos/real/6/fa9ba29d35de798a1dfd7cf181832621.jpg"
+        ]
+      }
+    ];
+
+    const REAL_PHOTO_TOTAL = REAL_WORKS.reduce((sum, work) => sum + work.photos.length, 0);
+
+    // 标准翻页序列：封面 → 真实作品集 → 6 组真实作品 → 灵感目录 → 7 组灵感 → 关于
+    const PAGE_SEQUENCE = [
+      "#/home",
+      "#/portfolio",
+      "#/real/01",
+      "#/real/02",
+      "#/real/03",
+      "#/real/04",
+      "#/real/05",
+      "#/real/06",
+      "#/lookbook",
+      "#/look/01",
+      "#/look/02",
+      "#/look/03",
+      "#/look/04",
+      "#/look/05",
+      "#/look/06",
+      "#/look/07",
+      "#/about"
+    ];
+
+    let currentRoute = "#/home";
+    const appEl = document.getElementById("app");
+    const pageIndicatorEl = document.getElementById("pageIndicator");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    const pad2 = (value) => String(value).padStart(2, "0");
+    const framesLabel = (count) => `${pad2(count)} ${count === 1 ? "FRAME" : "FRAMES"}`;
+
+    // 通用人像视觉区块生成（国际造型参考）
+    function renderVisualBlock(look, leftBorderNone = false, showHeroBadge = false) {
+      return `
+        <div class="spread-visual ${leftBorderNone ? "left-border-none" : ""}">
+          <span class="frame-tick tl" aria-hidden="true"></span>
+          <span class="frame-tick tr" aria-hidden="true"></span>
+          <span class="frame-tick bl" aria-hidden="true"></span>
+          <span class="frame-tick br" aria-hidden="true"></span>
+          ${showHeroBadge ? `<div class="hero-float-badge">SIGNATURE CUT · ${look.id}</div>` : ""}
+          <div class="img-fallback">
+            <span class="fb-tag">Look ${look.id} · Reference</span>
+            <div>图片未加载成功</div>
+            <a href="${look.url}" target="_blank" rel="noopener noreferrer">查看原始作品 ↗</a>
+          </div>
+          <img
+            src="${look.img}"
+            alt="${look.zh} - ${look.en}"
+            onerror="this.style.display='none'; this.previousElementSibling.classList.add('show');"
+          />
+          <div class="visual-vignette"></div>
+          <div class="credit-bar">
+            <span>LOOK ${look.id} / ${look.en}</span>
+            <a href="${look.url}" target="_blank" rel="noopener noreferrer">REFERENCE / ${look.credit} ↗</a>
+          </div>
+        </div>
+      `;
+    }
+
+    // 真实作品视觉区块生成（肖恩现场实拍）
+    function renderRealVisualBlock(work, photoIndex = 0, leftBorderNone = false, showHeroBadge = false) {
+      const photo = work.photos[photoIndex] || work.photos[0];
+      return `
+        <div class="spread-visual ${leftBorderNone ? "left-border-none" : ""}">
+          <span class="frame-tick tl" aria-hidden="true"></span>
+          <span class="frame-tick tr" aria-hidden="true"></span>
+          <span class="frame-tick bl" aria-hidden="true"></span>
+          <span class="frame-tick br" aria-hidden="true"></span>
+          ${showHeroBadge ? `<div class="hero-float-badge">REAL WORK · ${work.id}</div>` : ""}
+          <div class="img-fallback">
+            <span class="fb-tag">Real Work ${work.id}</span>
+            <div>实拍图片未加载成功</div>
+          </div>
+          <img
+            src="${photo}"
+            alt="${work.zh} - ${work.en}"
+            onerror="this.style.display='none'; this.previousElementSibling.classList.add('show');"
+          />
+          <div class="visual-vignette"></div>
+          <div class="credit-bar">
+            <span>REAL WORK ${work.id} / ${work.en}</span>
+            <span>SEAN · ${framesLabel(work.photos.length)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // 第 1 页：封面 (#/home)
+    function viewHome() {
+      return `
+        <section class="page-view spread hero-spread">
+          <div class="spread-copy">
+            <div class="eyebrow">Men's Hair Architecture · Vol. 01</div>
+            <h1 class="hero-title">SEAN<span class="dot">.</span></h1>
+            <p class="hero-sub">高端男性发型设计 · 轮廓、纹理与个人风格</p>
+            <div class="divider"></div>
+            <p class="lead-text">
+              摒弃浮华装饰，回归线条、骨相与比例的本质。每一刀都如建筑结构般精准克制，为现代男士勾勒沉稳且极具辨识度的个人气场。
+            </p>
+            <div class="hero-proof">
+              <span><strong>${pad2(REAL_WORKS.length)}</strong> 组真实作品</span>
+              <span><strong>${pad2(REAL_PHOTO_TOTAL)}</strong> 张现场实拍</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" data-route="#/portfolio" class="btn-gold btn-guide">查看真实作品 →</button>
+              <button type="button" data-route="#/booking" class="btn-outline btn-guide">预约咨询</button>
+            </div>
+          </div>
+          ${renderRealVisualBlock(REAL_WORKS[0], 0, false, true)}
+        </section>
+      `;
+    }
+
+    // 真实作品集目录 (#/portfolio)
+    function viewPortfolio() {
+      const cards = REAL_WORKS.map(
+        (work) => `
+          <article
+            class="real-card"
+            role="button"
+            tabindex="0"
+            data-route="#/real/${work.id}"
+            aria-label="查看真实作品 ${work.id} ${work.zh}"
+          >
+            <div class="real-card-media">
+              <span class="real-card-num">${work.id}</span>
+              <span class="real-photo-count">${pad2(work.photos.length)} 张实拍</span>
+              <img
+                src="${work.photos[0]}"
+                alt="${work.zh} - ${work.en}"
+                loading="lazy"
+                onerror="this.style.opacity='0.15';"
+              />
+            </div>
+            <div class="real-card-copy">
+              <div class="eyebrow real-card-eyebrow">Real Work ${work.id}</div>
+              <h3 class="real-card-title">${work.zh}</h3>
+              <p class="real-card-en">${work.en}</p>
+              <p class="real-card-desc">${work.desc}</p>
+              <span class="real-card-link">查看系列 <span class="arrow">→</span></span>
+            </div>
+          </article>
+        `
+      ).join("");
+
+      return `
+        <section class="page-view real-page">
+          <div class="lookbook-header">
+            <div>
+              <div class="eyebrow">Real Portfolio · ${pad2(REAL_WORKS.length)} Series / ${pad2(REAL_PHOTO_TOTAL)} Frames</div>
+              <h2 class="page-title">真实作品集</h2>
+            </div>
+            <p class="lead-text" style="margin-top:0;">
+              由肖恩完成的真实剪裁与造型记录，共 ${REAL_WORKS.length} 组、${REAL_PHOTO_TOTAL} 张现场实拍。点击任一系列，查看多角度细节。
+            </p>
+          </div>
+          <div class="real-grid">${cards}</div>
+        </section>
+      `;
+    }
+
+    // 真实作品详情页 (#/real/01 ~ #/real/06)，支持点击缩略图切换
+    function viewRealDetail(workId) {
+      const idx = REAL_WORKS.findIndex((work) => work.id === workId);
+      const work = idx >= 0 ? REAL_WORKS[idx] : REAL_WORKS[0];
+      const safeIdx = idx >= 0 ? idx : 0;
+      const prevWork = safeIdx > 0 ? REAL_WORKS[safeIdx - 1] : null;
+      const nextWork = safeIdx < REAL_WORKS.length - 1 ? REAL_WORKS[safeIdx + 1] : null;
+      const photos = work.photos;
+      const thumbs = photos
+        .map(
+          (photo, index) => `
+            <button
+              type="button"
+              class="gallery-thumb ${index === 0 ? "is-active" : ""}"
+              data-action="gallery-select"
+              data-gallery-src="${photo}"
+              data-gallery-alt="${work.zh} · 实拍 ${pad2(index + 1)}"
+              data-gallery-index="${pad2(index + 1)}"
+              data-gallery-total="${pad2(photos.length)}"
+              aria-label="查看 ${work.zh} 第 ${index + 1} 张"
+              aria-pressed="${index === 0 ? "true" : "false"}"
+            >
+              <img src="${photo}" alt="" loading="lazy" />
+            </button>
+          `
+        )
+        .join("");
+
+      return `
+        <section class="page-view spread real-detail">
+          <div class="spread-visual left-border-none real-gallery">
+            <div class="gallery-stage">
+              <div class="img-fallback">
+                <span class="fb-tag">Real Work ${work.id}</span>
+                <div>实拍图片未加载成功</div>
+              </div>
+              <img
+                class="gallery-main"
+                src="${photos[0]}"
+                alt="${work.zh} - 实拍作品 ${pad2(1)}"
+                onerror="this.style.display='none'; this.previousElementSibling.classList.add('show');"
+              />
+              <div class="visual-vignette"></div>
+              <div class="gallery-count">${pad2(1)} / ${pad2(photos.length)}</div>
+              <div class="credit-bar">
+                <span>REAL WORK ${work.id} / ${work.en}</span>
+                <span class="gallery-credit">SEAN · 实拍</span>
+              </div>
+            </div>
+            ${
+              photos.length > 1
+                ? `<div class="gallery-thumbs" aria-label="${work.zh} 实拍图集">${thumbs}</div>`
+                : ""
+            }
+          </div>
+          <div class="spread-copy">
+            <div class="detail-watermark" aria-hidden="true">${work.id}</div>
+            <div class="eyebrow">Real Work ${work.id} / ${framesLabel(photos.length)}</div>
+            <h2 class="page-title">${work.en}</h2>
+            <p class="page-zh-title">${work.zh}</p>
+            <div class="divider"></div>
+            <p class="lead-text">${work.desc}</p>
+
+            <div class="detail-meta-list">
+              <div class="detail-meta-row">
+                <span>编号 / Index</span>
+                <span>${work.id} / ${pad2(REAL_WORKS.length)}</span>
+              </div>
+              <div class="detail-meta-row">
+                <span>系列 / Series</span>
+                <span>肖恩真实作品集</span>
+              </div>
+              <div class="detail-meta-row">
+                <span>图数 / Frames</span>
+                <span>${pad2(photos.length)} 张实拍</span>
+              </div>
+            </div>
+
+            <p class="gallery-note">
+              ${
+                photos.length > 1
+                  ? "点击左侧缩略图可切换角度，查看完整剪裁细节。"
+                  : "现场实拍记录，完整呈现剪裁后的真实状态。"
+              }
+            </p>
+
+            <div class="btn-row">
+              <button type="button" data-route="#/portfolio" class="btn-outline">← 返回真实作品集</button>
+              <button type="button" data-route="#/booking" class="btn-gold">预约同款咨询</button>
+            </div>
+
+            <div class="detail-nav-inline">
+              ${
+                prevWork
+                  ? `<button type="button" data-route="#/real/${prevWork.id}">← 上一组：${prevWork.zh}</button>`
+                  : `<button type="button" data-route="#/portfolio">← 返回真实作品集</button>`
+              }
+              ${
+                nextWork
+                  ? `<button type="button" data-route="#/real/${nextWork.id}">下一组：${nextWork.zh} →</button>`
+                  : `<button type="button" data-route="#/lookbook">前往作品灵感 →</button>`
+              }
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // 作品灵感目录 (#/lookbook)
+    function viewLookbook() {
+      const cards = LOOKS.map(
+        (look) => `
+          <div class="look-tile" role="button" tabindex="0" data-route="#/look/${look.id}" aria-label="查看 ${look.id} ${look.zh}">
+            <div class="tile-img-wrap">
+              <span class="tile-num">${look.id}</span>
+              <span class="tile-cta">查看详情 →</span>
+              <img
+                src="${look.img}"
+                alt="${look.zh}"
+                loading="lazy"
+                onerror="this.style.opacity='0.15';"
+              />
+            </div>
+            <div class="tile-meta">
+              <h3>${look.zh}</h3>
+              <span>${look.en}</span>
+            </div>
+          </div>
+        `
+      ).join("");
+
+      return `
+        <section class="page-view lookbook-page">
+          <div class="lookbook-header">
+            <div>
+              <div class="eyebrow">The Lookbook · 07</div>
+              <h2 class="page-title">作品灵感目录</h2>
+            </div>
+            <p class="lead-text" style="margin-top:0;">
+              以下为 07 组国际男士发型造型参考，用于风格沟通，与真实作品集区分展示。点击任意卡片进入详情页。
+            </p>
+          </div>
+          <div class="lookbook-grid">${cards}</div>
+        </section>
+      `;
+    }
+
+    // 第 3–9 页：独立作品详情页 (#/look/01 ~ #/look/07)
+    function viewLookDetail(lookId) {
+      const idx = LOOKS.findIndex((l) => l.id === lookId);
+      const look = idx >= 0 ? LOOKS[idx] : LOOKS[0];
+      const safeIdx = idx >= 0 ? idx : 0;
+      const prevLook = safeIdx > 0 ? LOOKS[safeIdx - 1] : null;
+      const nextLook = safeIdx < LOOKS.length - 1 ? LOOKS[safeIdx + 1] : null;
+
+      return `
+        <section class="page-view spread">
+          ${renderVisualBlock(look, true)}
+          <div class="spread-copy">
+            <div class="detail-watermark" aria-hidden="true">${look.id}</div>
+            <div class="eyebrow">Look ${look.id} / International Reference</div>
+            <h2 class="page-title">${look.en}</h2>
+            <p class="page-zh-title">${look.zh}</p>
+            <div class="divider"></div>
+            <p class="lead-text">${look.desc}</p>
+
+            <div class="detail-meta-list">
+              <div class="detail-meta-row">
+                <span>编号 / Index</span>
+                <span>${look.id} / 07</span>
+              </div>
+              <div class="detail-meta-row">
+                <span>来源 / Credit</span>
+                <a href="${look.url}" target="_blank" rel="noopener noreferrer">${look.credit} ↗</a>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" data-route="#/lookbook" class="btn-outline">← 返回目录</button>
+              <button type="button" data-route="#/booking" class="btn-gold">预约同款咨询</button>
+            </div>
+
+            <div class="detail-nav-inline">
+              ${
+                prevLook
+                  ? `<button type="button" data-route="#/look/${prevLook.id}">← 上一组：${prevLook.zh}</button>`
+                  : `<button type="button" data-route="#/lookbook">← 返回目录</button>`
+              }
+              ${
+                nextLook
+                  ? `<button type="button" data-route="#/look/${nextLook.id}">下一组：${nextLook.zh} →</button>`
+                  : `<button type="button" data-route="#/about">关于肖恩 →</button>`
+              }
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // 关于肖恩 (#/about)
+    function viewAbout() {
+      return `
+        <section class="page-view spread">
+          <div class="spread-copy">
+            <div class="eyebrow">About · Concept</div>
+            <div class="about-logo-lockup">
+              ${LOGO_SVG}
+              <div>
+                <div style="font-family: var(--font-serif); font-size: 26px; letter-spacing: 0.34em; color: var(--gold);">SEAN</div>
+                <div style="font-size: 10px; letter-spacing: 0.28em; color: var(--warmgray); text-transform: uppercase; margin-top: 4px;">Men's Hair Design</div>
+              </div>
+            </div>
+            <h2 class="page-title" style="font-size: clamp(30px, 3.6vw, 52px);">以几何之理，<br/>雕琢男士经典廓形。</h2>
+
+            <div class="pillars">
+              <div class="pillar">
+                <h4>01 · 轮廓雕塑</h4>
+                <p>依据头骨结构与下颌线条定制支撑点，用发量层次修饰比例。</p>
+              </div>
+              <div class="pillar">
+                <h4>02 · 精准剪裁</h4>
+                <p>注重切面与重量线分布，兼顾造型张力与日常易打理性。</p>
+              </div>
+              <div class="pillar">
+                <h4>03 · 个人风格</h4>
+                <p>摒弃流水线模板，为沉稳现代男士打造专属辨识度。</p>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" data-route="#/portfolio" class="btn-outline">浏览真实作品集</button>
+              <button type="button" data-route="#/booking" class="btn-gold">预约咨询</button>
+            </div>
+          </div>
+          ${renderRealVisualBlock(REAL_WORKS[3])}
+        </section>
+      `;
+    }
+
+    // 独立预约页 (#/booking)
+    function viewBooking() {
+      return `
+        <section class="page-view spread">
+          <div class="spread-copy">
+            <div class="eyebrow">Private Appointment</div>
+            <h2 class="page-title" style="font-size: clamp(34px, 4.2vw, 56px);">预约咨询</h2>
+            <p class="lead-text" style="margin-top: 14px;">
+              一对一专属理容时间，请通过微信直接联系肖恩预约您的专属造型时段。
+            </p>
+
+            <div class="booking-wechat-block">
+              <div class="booking-wechat-label">WeChat · 专属预约</div>
+              <p class="booking-wechat-note">预约请添加微信：<span class="booking-wechat-id" style="font-size: inherit; letter-spacing: 0.1em;">A18859411410</span></p>
+              <div class="booking-wechat-id" style="margin-top: 10px;">A18859411410</div>
+
+              <div class="btn-row" style="margin-top: 26px;">
+                <button type="button" class="btn-gold" data-action="copy-wechat">复制微信号</button>
+                <button type="button" data-route="#/portfolio" class="btn-outline">查看真实作品集</button>
+              </div>
+
+              <div id="copyFeedback" class="copy-feedback" role="status" aria-live="polite">
+                已复制微信号 A18859411410
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top: 28px;">
+              <button type="button" data-route="#/home" class="btn-outline">← 返回封面</button>
+            </div>
+          </div>
+          ${renderRealVisualBlock(REAL_WORKS[1])}
+        </section>
+      `;
+    }
+
+    // 复制微信号至剪贴板并显示轻盈提示
+    let copyTimer = null;
+    function copyWechat() {
+      const wechatId = "A18859411410";
+      const feedback = document.getElementById("copyFeedback");
+
+      const textarea = document.createElement("textarea");
+      textarea.value = wechatId;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand("copy");
+      } catch (e) {
+        // 忽略不支持 execCommand 的环境
+      } finally {
+        document.body.removeChild(textarea);
+      }
+
+      if (feedback) {
+        feedback.textContent = "已复制微信号 A18859411410";
+        feedback.classList.add("show");
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          feedback.classList.remove("show");
+        }, 2800);
+      }
+    }
+
+    // Hash 路由解析与页面切换
+    function normalizeHash(raw) {
+      const h = (raw || "").trim();
+      if (!h || h === "#" || h === "#/") return "#/home";
+      if (
+        h === "#/home" ||
+        h === "#/portfolio" ||
+        h === "#/lookbook" ||
+        h === "#/about" ||
+        h === "#/booking"
+      ) {
+        return h;
+      }
+      if (/^#\/real\/0[1-6]$/.test(h) || /^#\/look\/0[1-7]$/.test(h)) return h;
+      return "#/home";
+    }
+
+    // 切换真实作品详情页中的主图
+    function selectGalleryImage(thumb) {
+      const gallery = thumb.closest(".real-gallery");
+      if (!gallery) return;
+      const main = gallery.querySelector(".gallery-main");
+      const fallback = gallery.querySelector(".gallery-stage .img-fallback");
+      const counter = gallery.querySelector(".gallery-count");
+      if (!main) return;
+
+      main.style.display = "";
+      const nextSrc = thumb.getAttribute("data-gallery-src");
+      if (nextSrc) main.setAttribute("src", nextSrc);
+      main.setAttribute("alt", thumb.getAttribute("data-gallery-alt") || main.getAttribute("alt") || "");
+      if (fallback) fallback.classList.remove("show");
+      if (counter) {
+        counter.textContent =
+          (thumb.getAttribute("data-gallery-index") || "01") +
+          " / " +
+          (thumb.getAttribute("data-gallery-total") || "01");
+      }
+
+      gallery.querySelectorAll(".gallery-thumb").forEach((item) => {
+        const active = item === thumb;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    }
+
+    function navigate(hash) {
+      const target = normalizeHash(hash);
+      currentRoute = target;
+      renderRoute(target);
+      try {
+        if (location.hash !== target) {
+          location.hash = target;
+        }
+      } catch (e) {
+        // 沙盒 iframe 环境下忽略 hash 写入限制
+      }
+    }
+
+    function updateNavHighlight(route) {
+      document.querySelectorAll(".nav-item").forEach((el) => {
+        const key = el.getAttribute("data-nav");
+        const isActive =
+          (key === "home" && route === "#/home") ||
+          (key === "portfolio" && (route === "#/portfolio" || route.startsWith("#/real/"))) ||
+          (key === "lookbook" && (route === "#/lookbook" || route.startsWith("#/look/"))) ||
+          (key === "about" && route === "#/about") ||
+          (key === "booking" && route === "#/booking");
+        el.classList.toggle("active", isActive);
+      });
+    }
+
+    function updateFooterPager(route) {
+      if (route === "#/booking") {
+        pageIndicatorEl.textContent = "BOOKING";
+        prevBtn.disabled = false;
+        nextBtn.disabled = true;
+        return;
+      }
+      const idx = PAGE_SEQUENCE.indexOf(route);
+      const safeIdx = idx >= 0 ? idx : 0;
+      pageIndicatorEl.textContent =
+        String(safeIdx + 1).padStart(2, "0") + " / " + String(PAGE_SEQUENCE.length).padStart(2, "0");
+      prevBtn.disabled = safeIdx <= 0;
+      nextBtn.disabled = safeIdx >= PAGE_SEQUENCE.length - 1;
+    }
+
+    function renderRoute(rawHash) {
+      const route = normalizeHash(rawHash);
+      currentRoute = route;
+
+      if (route === "#/home") {
+        appEl.innerHTML = viewHome();
+      } else if (route === "#/portfolio") {
+        appEl.innerHTML = viewPortfolio();
+      } else if (route === "#/lookbook") {
+        appEl.innerHTML = viewLookbook();
+      } else if (route === "#/about") {
+        appEl.innerHTML = viewAbout();
+      } else if (route === "#/booking") {
+        appEl.innerHTML = viewBooking();
+      } else if (route.startsWith("#/real/")) {
+        appEl.innerHTML = viewRealDetail(route.slice(7));
+      } else if (route.startsWith("#/look/")) {
+        appEl.innerHTML = viewLookDetail(route.slice(7));
+      } else {
+        appEl.innerHTML = viewHome();
+      }
+
+      updateNavHighlight(route);
+      updateFooterPager(route);
+      window.scrollTo(0, 0);
+    }
+
+    function stepPage(delta) {
+      if (currentRoute === "#/booking") {
+        if (delta < 0) navigate("#/lookbook");
+        return;
+      }
+      const idx = PAGE_SEQUENCE.indexOf(currentRoute);
+      const safeIdx = idx >= 0 ? idx : 0;
+      const nextIdx = Math.max(0, Math.min(PAGE_SEQUENCE.length - 1, safeIdx + delta));
+      navigate(PAGE_SEQUENCE[nextIdx]);
+    }
+
+    // 前导页控制：仅在点击或按 Enter/空格键时平滑淡出进入主页
+    const introSplash = document.getElementById("introSplash");
+    let introDismissed = false;
+    function dismissIntro() {
+      if (introDismissed || !introSplash) return;
+      introDismissed = true;
+      introSplash.classList.add("is-hidden");
+    }
+    if (introSplash) {
+      introSplash.addEventListener("click", dismissIntro);
+      introSplash.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          dismissIntro();
+        }
+      });
+    }
+
+    // 全局事件委托：确保所有 [data-route] 与 [data-action] 按钮和卡片在任意环境下 100% 即时响应
+    document.addEventListener("click", (e) => {
+      const target = e.target.closest("[data-route], [data-action]");
+      if (!target) return;
+
+      const route = target.getAttribute("data-route");
+      if (route) {
+        e.preventDefault();
+        navigate(route);
+        return;
+      }
+
+      const action = target.getAttribute("data-action");
+      if (action === "gallery-select") {
+        e.preventDefault();
+        selectGalleryImage(target);
+        return;
+      }
+      if (action === "copy-wechat") {
+        e.preventDefault();
+        copyWechat();
+      }
+    });
+
+    // 支持卡片按 Enter / 空格键跳转
+    document.addEventListener("keydown", (e) => {
+      if (
+        (e.key === "Enter" || e.key === " ") &&
+        e.target &&
+        e.target.matches &&
+        e.target.matches(".look-tile[data-route], .real-card[data-route]")
+      ) {
+        e.preventDefault();
+        navigate(e.target.getAttribute("data-route"));
+      }
+    });
+
+    // 绑定底部翻页按钮直接点击事件
+    prevBtn.addEventListener("click", () => stepPage(-1));
+    nextBtn.addEventListener("click", () => stepPage(1));
+
+    // 监听 Hash 变化（用于浏览器前进/后退）
+    window.addEventListener("hashchange", () => renderRoute(location.hash));
+
+    // 键盘左右方向键翻页（输入框内不触发）
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key === "ArrowRight") stepPage(1);
+      if (e.key === "ArrowLeft") stepPage(-1);
+    });
+
+    // 移动端左右滑动翻页
+    let touchX = 0;
+    let touchY = 0;
+    appEl.addEventListener(
+      "touchstart",
+      (e) => {
+        touchX = e.changedTouches[0].clientX;
+        touchY = e.changedTouches[0].clientY;
+      },
+      { passive: true }
+    );
+    appEl.addEventListener(
+      "touchend",
+      (e) => {
+        const dx = e.changedTouches[0].clientX - touchX;
+        const dy = e.changedTouches[0].clientY - touchY;
+        if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          stepPage(dx < 0 ? 1 : -1);
+        }
+      },
+      { passive: true }
+    );
+
+    // 初始加载
+    renderRoute(location.hash);
+  </script>
+</body>
+</html>
